@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/ph-abi",
+    "crates/ph-proxy"
+, "crates/ph-runtime", "crates/ph-sdk"]
+
+[workspace.package]
+license = "MIT OR Apache-2.0"
+edition = "2024"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
